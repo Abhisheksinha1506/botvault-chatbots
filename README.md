@@ -2,6 +2,9 @@
 
 BotVault hosts RiveScript-based rule-driven chatbots with zero hallucinations, full auditability, and predictable responses every single time. The explicit anti-ChatGPT for regulated industries.
 
+
+![botvault-chatbots Architecture](docs/architecture.svg)
+
 ## Features
 
 - **Zero Hallucinations**: Rule-based responses eliminate AI hallucination risks
