@@ -37,7 +37,7 @@ flowchart TB
 
 ## How It Works
 
-1. **Upload Your Rules**: Upload RiveScript .rs rule files defining exact bot behaviors
+1. **Upload Your Rules**: Upload RiveScript `.rs` rule files defining exact bot behaviors
 2. **Get API Endpoint**: Instantly receive a secure REST API endpoint with conversation logging
 3. **Embed Widget**: Add our embeddable chat widget to your site—no coding required
 
@@ -76,22 +76,30 @@ RiveScript is a simple scripting language designed for chatbots. If you can writ
 
 ## Tech Stack
 
-- **Framework**: Next.js
-- **Styling**: Tailwind CSS
-- **Components**: Radix UI / shadcn/ui
+- **Framework**: Next.js (`app/`, `next.config.mjs`)
+- **Styling**: Tailwind CSS (`styles/`, `postcss.config.mjs`)
+- **Components**: Radix UI / shadcn/ui (`components/`, `components.json`)
 - **Icons**: Lucide React
 - **Chat Engine**: RiveScript
+- **Database**: Supabase (`setup.sql`)
 - **Deployment**: Vercel (migrating to AWS)
 
 ## Getting Started
 
-First, install the dependencies:
+1. Install dependencies:
 
 ```bash
 npm install
 ```
 
-Then, run the development server on port 3002:
+2. Configure environment variables by copying [`.env.example`](.env.example) to `.env.local`:
+
+| Variable | Required | Example Value | Description |
+| :--- | :--- | :--- | :--- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Yes | `https://your-project.supabase.co` | Supabase project URL for visitor tracking and signups |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | `your_supabase_anon_key` | Supabase anonymous/public API key |
+
+3. Run the development server on port `3002`:
 
 ```bash
 npm run dev -- --port 3002
@@ -99,14 +107,23 @@ npm run dev -- --port 3002
 
 Open [http://localhost:3002](http://localhost:3002) with your browser to see the result.
 
+### Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start Next.js development server (default port `3000`, or pass `-- --port 3002`) |
+| `npm run build` | Build Next.js production bundle |
+| `npm run start` | Start Next.js production server |
+| `npm run lint` | Run ESLint (`eslint .`) |
+
 ## Supabase Integration
 
 This project is integrated with Supabase for:
-- **Visitor Tracking**: Automatically logs page views to `botvault_visitors`.
-- **Early Access Signups**: Captures lead emails in `botvault_signups`.
+- **Visitor Tracking**: Automatically logs page views to `visitors` / `botvault_visitors`.
+- **Early Access Signups**: Captures lead emails in `signups` / `botvault_signups`.
 - **Analytics**: Pre-configured views for monitoring enterprise interest.
 
-To set up the environment, copy `.env.example` to `.env.local` and add your Supabase credentials.
+Run [`setup.sql`](setup.sql) in your Supabase SQL Editor to initialize the required tables and views before starting the app.
 
 ## FAQ
 
