@@ -2,8 +2,29 @@
 
 BotVault hosts RiveScript-based rule-driven chatbots with zero hallucinations, full auditability, and predictable responses every single time. The explicit anti-ChatGPT for regulated industries.
 
-
 ![botvault-chatbots Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (TypeScript/CSS)"]
+        UI["package.json, page.tsx"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["useSidebar, SidebarProvider, Sidebar, useChart"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["React, Supabase"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## Features
 
